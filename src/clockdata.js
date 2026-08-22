@@ -194,9 +194,9 @@ export default class Clockdata {
 		let activeTfo = this.getTfoByTime(now);
 		if (activeTfo) {
 			return {
-				"occasion": tfo.occasion || tfo.name,
-				"label": tfo.label || tfo.description,
-				"applies": tfo.applies,
+				"occasion": activeTfo.occasion || activeTfo.name,
+				"label": activeTfo.label || activeTfo.description,
+				"applies": activeTfo.applies,
 				"isOverride": true, // add override metadata
 			};
 		}
