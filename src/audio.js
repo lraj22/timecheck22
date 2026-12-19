@@ -23,7 +23,9 @@ function loadAudios () {
 	};
 	Object.keys(audioList).forEach(function (audioId) {
 		var audio = audioList[audioId];
-		var audioEl = new Audio(audioBase + audio.slug);
+		var audioEl = new Audio();
+		audioEl.preload = "none";
+		audioEl.src = audioBase + audio.slug;
 		if ("loop" in audio) audioEl.loop = audio.loop;
 		audios[audioId] = audioEl;
 	});

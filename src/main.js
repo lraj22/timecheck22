@@ -22,6 +22,7 @@ import "./sidebar";
 import audio from "./audio";
 import { stopwatchData, timerData } from "./widgets";
 import "./keybinds";
+import snowStorm from "../lib/snowstorm";
 
 // assign all imported properties to window for availability in eval
 // not all modules imported here because their exports are already taken above
@@ -104,6 +105,12 @@ function tick () {
 			return afterDigits ? parseFloat(seconds.toFixed(afterDigits)) : Math.ceil(seconds);
 		}, afterDigits).replace("s", "");
 		timerTime.value = timeLeftStr;
+	}
+	
+	// once the document has loaded
+	if (document.readyState === "complete") {
+		// ensure the snow storm is on at the right time
+		if (snowStorm.active !== (settings.backgroundTheme === "winter")) snowStorm.toggleSnow();
 	}
 	
 	// if clockdata has loaded

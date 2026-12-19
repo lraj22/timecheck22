@@ -15,7 +15,6 @@ import {
 } from "./util";
 const experimentsImport = import.meta.glob("./experiments.js");
 import localforage from "localforage";
-import snowStorm from "../lib/snowstorm";
 
 const defaultSettings = {
 	"schoolId": -1,
@@ -135,13 +134,6 @@ export async function fetchContext (options) {
 		});
 }
 
-let isSnowActive = true;
-function forceSnowState (snowState) {
-	snowState = !!snowState;
-	snowStorm.toggleSnow();
-	while (snowStorm.active !== snowState) snowStorm.toggleSnow();
-}
-
 function applySettings (fetchAfterwards) {
 	// apply setting states
 	document.querySelectorAll("[data-setting-name]").forEach(settingInput => {
@@ -183,18 +175,6 @@ function applySettings (fetchAfterwards) {
 	if (settings.experimentsEnabled) {
 		let experimentsPath = Object.keys(experimentsImport)[0];
 		experimentsImport[experimentsPath](); // import the experiments.js file (only really imports once due to caching)
-	}
-	
-	if (settings.backgroundTheme === "winter") {
-		if (!isSnowActive) {
-			forceSnowState(true);
-			isSnowActive = !isSnowActive;
-		}
-	} else {
-		if (isSnowActive) {
-			forceSnowState(false);
-			isSnowActive = !isSnowActive;
-		}
 	}
 	
 	if (fetchAfterwards) fetchContext();
